@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Menu – Neon Ramen House</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;500;700&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="menu.css" />
+  </head>
+  <body>
+    <nav id="nav" class="s">
+      <div class="wrap">
+        <a href="index.html" class="logo">NEON<b>RAMEN</b></a>
+        <a class="btn b2 hp" href="index.html">Home</a>
+        <button class="btn b2 hp" id="print" type="button">🖨️ Print</button>
+        <a class="btn b1" href="index.html#contact">Book</a>
+      </div>
+    </nav>
+
+    <header class="mh">
+      <div class="wrap">
+        <span class="tag">Open daily · 12 PM – 12 AM</span>
+        <h1>THE <span class="neon">MENU</span></h1>
+        <p>Pick your fuel, add it to your order and send it to us on WhatsApp.</p>
+        <div class="mt">
+          <div class="tabs" id="tabs"></div>
+          <input id="q" type="search" placeholder="Search dishes…" aria-label="Search dishes" />
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap" id="menu" aria-live="polite"></main>
+
+    <div id="cartbar" hidden>
+      <div class="wrap">
+        <span id="cartinfo"></span>
+        <button class="btn b2" id="clear" type="button">Clear</button>
+        <a class="btn wa" id="send" target="_blank" rel="noopener">💬 Order on WhatsApp</a>
+      </div>
+    </div>
+
+    <footer>© 2026 Neon Ramen House · Prices include taxes · Slurp responsibly 🍜</footer>
+
+    <script src="shared.js"></script>
+    <script src="menu.js"></script>
+  </body>
+</html>

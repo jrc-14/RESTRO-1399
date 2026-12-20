@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin – Neon Ramen House</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;500;700&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <!-- 1 · Admin login -->
+    <div class="lg" id="login">
+      <form class="lcard" id="lf" autocomplete="on">
+        <a href="index.html" class="logo">NEON<b>RAMEN</b></a>
+        <h1>Owner <span class="neon">login</span></h1>
+        <p class="mut">Restricted area. Sign in to manage the menu.</p>
+        <label>Username<input id="lu" autocomplete="username" required /></label>
+        <label>Password
+          <span class="pw"><input id="lp" type="password" autocomplete="current-password" required />
+          <button type="button" id="eye" aria-label="Show password">👁</button></span>
+        </label>
+        <p class="err" id="le" role="alert"></p>
+        <button class="btn b1" type="submit">Sign in</button>
+      </form>
+    </div>
+
+    <div id="app" hidden>
+      <header class="ah">
+        <div class="wrap">
+          <a href="index.html" class="logo">NEON<b>RAMEN</b> <small>ADMIN</small></a>
+          <a class="btn b2" href="menu.html" target="_blank" rel="noopener">View menu ↗</a>
+          <button class="btn b1" id="out" type="button">Log out</button>
+        </div>
+      </header>
+      <div class="shell">
+        <div class="side" id="side" role="tablist">
+          <button data-v="dash" class="on">📊 Dashboard</button>
+          <button data-v="menu">🍜 Menu</button>
+          <button data-v="price">₹ Prices</button>
+          <button data-v="img">🖼️ Images</button>
+          <button data-v="avail">✅ Availability</button>
+          <button data-v="set">⚙️ Settings</button>
+        </div>
+        <main id="pane"></main>
+      </div>
+    </div>
+
+    <dialog id="dlg">
+      <form id="df">
+        <h2 id="dt">Add dish</h2>
+        <div class="two">
+          <label>Emoji<input id="de" maxlength="4" /></label>
+          <label>Category<select id="dc"></select></label>
+        </div>
+        <label>Dish name<input id="dn" required maxlength="60" /></label>
+        <label>Description<textarea id="dd" rows="2" maxlength="140"></textarea></label>
+        <div class="two">
+          <label>Price (₹)<input id="dp" type="number" min="0" step="1" required /></label>
+          <label class="chk"><input id="da" type="checkbox" /> Available to order</label>
+        </div>
+        <div class="imgrow">
+          <div class="thumb" id="dth"></div>
+          <div class="acts">
+            <label class="btn b2">📷 Upload photo<input id="dfile" type="file" accept="image/*" hidden /></label>
+            <button type="button" class="btn b2" id="drm">Remove photo</button>
+          </div>
+        </div>
+        <div class="acts">
+          <button type="button" class="btn b2" id="dx">Cancel</button>
+          <button class="btn b1" type="submit">Save dish</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="cf">
+      <form method="dialog">
+        <h2>Are you sure?</h2>
+        <p class="mut" id="cm"></p>
+        <div class="acts">
+          <button class="btn b2" value="no">Cancel</button>
+          <button class="btn b1" value="yes">Yes, continue</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="shared.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>
